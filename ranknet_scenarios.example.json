@@ -1,0 +1,606 @@
+{
+  "defaults": {
+    "current": [
+      192,
+      2,
+      5
+    ],
+    "device_costs": "baseline/sensor1_ld.csv",
+    "exit_costs": "baseline/exit_costs.csv",
+    "security": "low",
+    "max_lifetime_min": 60,
+    "max_operation_ms": 200,
+    "freshness_priority": 0.6,
+    "request_rate": 10,
+    "request_deadline_ms": 150,
+    "max_timeout_rate": 0.05,
+    "resource_capacity": [
+      1000,
+      20000,
+      4096
+    ],
+    "cpu_reference_ops": 3000,
+    "comm_reference_mbps": 25,
+    "key_store_budget_bytes": 4096,
+    "key_age_seconds": 1,
+    "window_seconds": 3660,
+    "seconds_per_minute": 60,
+    "top_k": 2,
+    "measurement_limit": 6,
+    "repetitions": 3,
+    "score_tolerance": 8
+  },
+  "scenarios": [
+    {
+      "group_id": "S1_train",
+      "round_id": "train_01",
+      "split": "train",
+      "device": "sensor1",
+      "phase": "normal"
+    },
+    {
+      "group_id": "S2_train",
+      "round_id": "train_01",
+      "split": "train",
+      "device": "sensor1",
+      "phase": "restricted",
+      "cpu_fraction": 0.7,
+      "bandwidth_fraction": 0.25,
+      "storage_fraction": 0.7
+    },
+    {
+      "group_id": "S3_validation",
+      "round_id": "validation_01",
+      "split": "validation",
+      "device": "sensor1",
+      "phase": "normal",
+      "security": "medium",
+      "max_lifetime_min": 10,
+      "window_seconds": 660
+    },
+    {
+      "group_id": "S4_full_test",
+      "round_id": "test_01",
+      "split": "test",
+      "full": true,
+      "device": "camera1",
+      "device_costs": "baseline/camera1_ld.csv",
+      "phase": "restricted",
+      "security": "medium",
+      "max_lifetime_min": 30,
+      "window_seconds": 1860,
+      "cpu_fraction": 0.65,
+      "bandwidth_fraction": 0.3,
+      "storage_fraction": 0.65
+    },
+    {
+      "group_id": "S5_test",
+      "round_id": "test_02",
+      "split": "test",
+      "device": "sensor1",
+      "phase": "normal",
+      "security": "high",
+      "max_lifetime_min": 10,
+      "window_seconds": 660
+    },
+    {
+      "group_id": "S6_test",
+      "round_id": "test_02",
+      "split": "test",
+      "device": "sensor1",
+      "phase": "restricted",
+      "security": "high",
+      "max_lifetime_min": 10,
+      "window_seconds": 660,
+      "cpu_fraction": 0.7,
+      "bandwidth_fraction": 0.25,
+      "storage_fraction": 0.7
+    }
+  ],
+  "replay_scenarios": [
+    {
+      "group_id": "replay_normal",
+      "round_id": "replay_01",
+      "device": "sensor1",
+      "phase": "normal",
+      "window_seconds": 60
+    },
+    {
+      "group_id": "replay_limited",
+      "round_id": "replay_01",
+      "device": "sensor1",
+      "phase": "limited",
+      "bandwidth_fraction": 0.15,
+      "window_seconds": 60
+    },
+    {
+      "group_id": "replay_recovery",
+      "round_id": "replay_01",
+      "device": "sensor1",
+      "phase": "recovery",
+      "window_seconds": 60
+    }
+  ],
+  "expanded_scenarios": [
+    {
+      "device": "sensor1",
+      "phase": "normal",
+      "security": "low",
+      "max_lifetime_min": 60,
+      "current": [
+        192,
+        2,
+        5
+      ],
+      "round_id": "expanded_train_01",
+      "group_id": "expanded_train_01_s1_normal",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 3660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "cpu_restricted",
+      "security": "low",
+      "cpu_fraction": 0.75,
+      "max_lifetime_min": 10,
+      "current": [
+        128,
+        1,
+        10
+      ],
+      "round_id": "expanded_train_01",
+      "group_id": "expanded_train_01_s1_cpu",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "camera1",
+      "phase": "link_restricted",
+      "security": "medium",
+      "bandwidth_fraction": 0.25,
+      "max_lifetime_min": 30,
+      "current": [
+        192,
+        2,
+        10
+      ],
+      "round_id": "expanded_train_01",
+      "group_id": "expanded_train_01_c1_link",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 1860,
+      "device_costs": "baseline/camera1_ld.csv"
+    },
+    {
+      "device": "gateway1",
+      "phase": "cpu_restricted",
+      "security": "high",
+      "cpu_fraction": 0.7,
+      "max_lifetime_min": 10,
+      "current": [
+        256,
+        3,
+        5
+      ],
+      "round_id": "expanded_train_01",
+      "group_id": "expanded_train_01_g1_high",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/gateway1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "normal",
+      "security": "low",
+      "max_lifetime_min": 60,
+      "current": [
+        192,
+        2,
+        5
+      ],
+      "round_id": "expanded_train_02",
+      "group_id": "expanded_train_02_s1_normal",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 3660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "gateway1",
+      "phase": "storage_restricted",
+      "security": "low",
+      "storage_fraction": 0.8,
+      "max_lifetime_min": 30,
+      "current": [
+        256,
+        1,
+        10
+      ],
+      "round_id": "expanded_train_02",
+      "group_id": "expanded_train_02_g1_storage",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 1860,
+      "device_costs": "baseline/gateway1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "mixed_restricted",
+      "security": "medium",
+      "cpu_fraction": 0.65,
+      "bandwidth_fraction": 0.4,
+      "storage_fraction": 0.65,
+      "max_lifetime_min": 10,
+      "current": [
+        256,
+        2,
+        5
+      ],
+      "round_id": "expanded_train_02",
+      "group_id": "expanded_train_02_s1_mixed",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "camera1",
+      "phase": "link_restricted",
+      "security": "medium",
+      "bandwidth_fraction": 0.25,
+      "max_lifetime_min": 30,
+      "current": [
+        192,
+        2,
+        10
+      ],
+      "round_id": "expanded_train_03",
+      "group_id": "expanded_train_03_c1_link",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 1860,
+      "device_costs": "baseline/camera1_ld.csv"
+    },
+    {
+      "device": "camera1",
+      "phase": "recovery",
+      "security": "medium",
+      "max_lifetime_min": 10,
+      "current": [
+        192,
+        2,
+        10
+      ],
+      "round_id": "expanded_train_03",
+      "group_id": "expanded_train_03_c1_recovery",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/camera1_ld.csv"
+    },
+    {
+      "device": "gateway1",
+      "phase": "cpu_restricted",
+      "security": "high",
+      "cpu_fraction": 0.7,
+      "max_lifetime_min": 10,
+      "current": [
+        256,
+        3,
+        5
+      ],
+      "round_id": "expanded_train_03",
+      "group_id": "expanded_train_03_g1_high",
+      "split": "train",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/gateway1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "normal",
+      "security": "low",
+      "max_lifetime_min": 60,
+      "current": [
+        192,
+        2,
+        5
+      ],
+      "round_id": "expanded_validation_01",
+      "group_id": "expanded_validation_01_s1_normal",
+      "split": "validation",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 3660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "mixed_restricted",
+      "security": "medium",
+      "cpu_fraction": 0.65,
+      "bandwidth_fraction": 0.4,
+      "storage_fraction": 0.65,
+      "max_lifetime_min": 10,
+      "current": [
+        256,
+        2,
+        5
+      ],
+      "round_id": "expanded_validation_01",
+      "group_id": "expanded_validation_01_s1_mixed",
+      "split": "validation",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "cpu_restricted",
+      "security": "low",
+      "cpu_fraction": 0.75,
+      "max_lifetime_min": 10,
+      "current": [
+        128,
+        1,
+        10
+      ],
+      "round_id": "expanded_validation_02",
+      "group_id": "expanded_validation_02_s1_cpu",
+      "split": "validation",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "camera1",
+      "phase": "link_restricted",
+      "security": "medium",
+      "bandwidth_fraction": 0.25,
+      "max_lifetime_min": 30,
+      "current": [
+        192,
+        2,
+        10
+      ],
+      "round_id": "expanded_validation_02",
+      "group_id": "expanded_validation_02_c1_link",
+      "split": "validation",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 1860,
+      "device_costs": "baseline/camera1_ld.csv"
+    },
+    {
+      "device": "gateway1",
+      "phase": "storage_restricted",
+      "security": "low",
+      "storage_fraction": 0.8,
+      "max_lifetime_min": 30,
+      "current": [
+        256,
+        1,
+        10
+      ],
+      "round_id": "expanded_validation_03",
+      "group_id": "expanded_validation_03_g1_storage",
+      "split": "validation",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 1860,
+      "device_costs": "baseline/gateway1_ld.csv"
+    },
+    {
+      "device": "camera1",
+      "phase": "recovery",
+      "security": "medium",
+      "max_lifetime_min": 10,
+      "current": [
+        192,
+        2,
+        10
+      ],
+      "round_id": "expanded_validation_03",
+      "group_id": "expanded_validation_03_c1_recovery",
+      "split": "validation",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/camera1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "normal",
+      "security": "low",
+      "max_lifetime_min": 60,
+      "current": [
+        192,
+        2,
+        5
+      ],
+      "round_id": "expanded_test_01",
+      "group_id": "expanded_test_01_s1_normal",
+      "split": "test",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 3660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "cpu_restricted",
+      "security": "low",
+      "cpu_fraction": 0.75,
+      "max_lifetime_min": 10,
+      "current": [
+        128,
+        1,
+        10
+      ],
+      "round_id": "expanded_test_01",
+      "group_id": "expanded_test_01_s1_cpu",
+      "split": "test",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "camera1",
+      "phase": "link_restricted",
+      "security": "medium",
+      "bandwidth_fraction": 0.25,
+      "max_lifetime_min": 30,
+      "current": [
+        192,
+        2,
+        10
+      ],
+      "round_id": "expanded_test_02",
+      "group_id": "expanded_test_02_c1_link",
+      "split": "test",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 1860,
+      "device_costs": "baseline/camera1_ld.csv"
+    },
+    {
+      "device": "gateway1",
+      "phase": "storage_restricted",
+      "security": "low",
+      "storage_fraction": 0.8,
+      "max_lifetime_min": 30,
+      "current": [
+        256,
+        1,
+        10
+      ],
+      "round_id": "expanded_test_02",
+      "group_id": "expanded_test_02_g1_storage",
+      "split": "test",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 1860,
+      "device_costs": "baseline/gateway1_ld.csv"
+    },
+    {
+      "device": "sensor1",
+      "phase": "mixed_restricted",
+      "security": "medium",
+      "cpu_fraction": 0.65,
+      "bandwidth_fraction": 0.4,
+      "storage_fraction": 0.65,
+      "max_lifetime_min": 10,
+      "current": [
+        256,
+        2,
+        5
+      ],
+      "round_id": "expanded_test_03",
+      "group_id": "expanded_test_03_s1_mixed",
+      "split": "test",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": true,
+      "window_seconds": 660,
+      "device_costs": "baseline/sensor1_ld.csv"
+    },
+    {
+      "device": "camera1",
+      "phase": "recovery",
+      "security": "medium",
+      "max_lifetime_min": 10,
+      "current": [
+        192,
+        2,
+        10
+      ],
+      "round_id": "expanded_test_03",
+      "group_id": "expanded_test_03_c1_recovery",
+      "split": "test",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/camera1_ld.csv"
+    },
+    {
+      "device": "sensor2",
+      "phase": "mixed_restricted",
+      "security": "medium",
+      "cpu_fraction": 0.5,
+      "bandwidth_fraction": 0.5,
+      "max_lifetime_min": 10,
+      "current": [
+        192,
+        2,
+        10
+      ],
+      "round_id": "expanded_test_04",
+      "group_id": "expanded_test_04_s2_heldout",
+      "split": "test",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/sensor2_ld.csv"
+    },
+    {
+      "device": "gateway1",
+      "phase": "cpu_restricted",
+      "security": "high",
+      "cpu_fraction": 0.7,
+      "max_lifetime_min": 10,
+      "current": [
+        256,
+        3,
+        5
+      ],
+      "round_id": "expanded_test_04",
+      "group_id": "expanded_test_04_g1_high",
+      "split": "test",
+      "top_k": 1,
+      "measurement_limit": 4,
+      "full": false,
+      "window_seconds": 660,
+      "device_costs": "baseline/gateway1_ld.csv"
+    }
+  ]
+}
